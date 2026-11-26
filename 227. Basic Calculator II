@@ -1,0 +1,40 @@
+class Solution {
+    public int calculate(String s) {
+        int result = 0;
+        int lastNumber = 0;
+        int currentNumber = 0;
+        char operator = '+';
+        
+        char[] chars = s.toCharArray();
+        int n = chars.length;
+
+        for (int i = 0; i < n; i++) {
+            char c = chars[i];
+
+            // Build multi-digit integer
+            if (c >= '0' && c <= '9') {
+                currentNumber = currentNumber * 10 + (c - '0');
+            }
+
+            // Evaluate when hitting an operator or the end of the string
+            if ((c < '0' && c != ' ') || i == n - 1) {
+                if (operator == '+') {
+                    result += lastNumber;
+                    lastNumber = currentNumber;
+                } else if (operator == '-') {
+                    result += lastNumber;
+                    lastNumber = -currentNumber;
+                } else if (operator == '*') {
+                    lastNumber = lastNumber * currentNumber;
+                } else if (operator == '/') {
+                    lastNumber = lastNumber / currentNumber;
+                }
+
+                operator = c;
+                currentNumber = 0;
+            }
+        }
+
+        return result + lastNumber;
+    }
+}
